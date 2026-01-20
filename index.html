@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Priyanshu Kanaujiya - Entry-Level Cybersecurity Professional | SOC Operations, Incident Response, Digital Forensics | CompTIA Security+ Certified">
+    <meta name="keywords" content="Cybersecurity, Information Security, SOC, Incident Response, Digital Forensics, CompTIA Security+, Priyanshu Kanaujiya">
+    <meta name="author" content="Priyanshu Kanaujiya">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Priyanshu Kanaujiya - Cybersecurity Professional">
+    <meta property="og:description" content="Entry-Level Information Security & Cybersecurity Specialist">
+    <meta property="og:type" content="website">
+    
+    <title>Priyanshu Kanaujiya | Cybersecurity Professional</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00ff9d',
+                        secondary: '#00d4ff',
+                        dark: '#0a0e27',
+                        'dark-secondary': '#141930',
+                        'dark-tertiary': '#1e2447',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white dark:bg-dark text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-[#0f172a] backdrop-blur-md transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="nav-container">
+                <div class="flex justify-between items-center h-16">
+                    <!-- Logo -->
+                    <div class="flex-shrink-0">
+                        <div class="logo-text">
+                            <i class="fas fa-code"></i> <span class="logo-name">Priyanshu<span class="text-secondary">.sec</span></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Desktop Navigation -->
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="#about" class="nav-link">About</a>
+                        <a href="#skills" class="nav-link">Skills</a>
+                        <a href="#certificates" class="nav-link">Certifications</a>
+                        <a href="#projects" class="nav-link">Projects</a>
+                        <a href="#experience" class="nav-link">Experience</a>
+                        <a href="#education" class="nav-link">Education</a>
+                        <a href="#contact" class="nav-link">Contact</a>
+                        
+                        <!-- Theme Toggle -->
+                        <button id="theme-toggle" class="p-2 rounded-full border-2 border-gray-300 dark:border-gray-600 hover:border-secondary transition-colors" aria-label="Toggle theme">
+                            <i class="fas fa-moon text-gray-600 dark:text-gray-400"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Mobile Menu Button -->
+                    <div class="md:hidden flex items-center space-x-4">
+                        <button id="theme-toggle-mobile" class="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700/50 transition-colors" aria-label="Toggle theme">
+                            <i class="fas fa-moon text-gray-600 dark:text-gray-400"></i>
+                        </button>
+                        <button id="mobile-menu-btn" class="text-gray-700 dark:text-gray-300" aria-label="Open menu">
+                            <i class="fas fa-bars text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-dark-secondary border-t border-gray-200 dark:border-gray-700">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#about" class="mobile-nav-link">About</a>
+                <a href="#skills" class="mobile-nav-link">Skills</a>
+                <a href="#certificates" class="mobile-nav-link">Certifications</a>
+                <a href="#projects" class="mobile-nav-link">Projects</a>
+                <a href="#experience" class="mobile-nav-link">Experience</a>
+                <a href="#education" class="mobile-nav-link">Education</a>
+                <a href="#contact" class="mobile-nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-16 px-4 relative overflow-hidden bg-white dark:bg-dark">
+        <!-- Animated Background -->
+        <div class="absolute inset-0 opacity-20">
+            <div class="cyber-grid"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto w-full z-10">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="fade-in">
+                    <p class="text-secondary text-lg md:text-xl mb-4 font-mono">Hello, I'm</p>
+                    
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 text-gray-900 dark:text-white">
+                        Priyanshu Kanaujiya
+                    </h1>
+                    
+                    <h2 class="text-xl md:text-2xl font-semibold text-secondary mb-6">
+                        Entry-Level Information Security & Cybersecurity
+                    </h2>
+                    
+                    <p class="text-base md:text-lg text-gray-600 dark:text-gray-300 mb-8 leading-relaxed max-w-xl">
+                        Passionate cybersecurity enthusiast with a strong foundation in SOC operations, incident analysis, and digital forensics. CompTIA Security+ certified with hands-on experience in threat detection, malware analysis, and defensive security strategies. Committed to continuous learning and protecting digital assets.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 mb-8">
+                        <a href="#projects" class="btn-primary-hero">
+                            <i class="fas fa-folder-open mr-2"></i>View Projects
+                        </a>
+                        <a href="assets/Priyanshu_Kanaujiya_Resume.pdf" download class="btn-secondary-hero">
+                            <i class="fas fa-download mr-2"></i>Download Resume
+                        </a>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="flex space-x-4">
+                        <a href="https://linkedin.com/in/priyanshu-kanaujiya-657a982b7" target="_blank" rel="noopener noreferrer" class="social-link-hero" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="https://github.com/CyberPriyanshu" target="_blank" rel="noopener noreferrer" class="social-link-hero" aria-label="GitHub">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                        <a href="mailto:Priyanshu.kanaujiya@outlook.com" class="social-link-hero" aria-label="Email">
+                            <i class="fas fa-envelope text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Right Content - Shield Icon -->
+                <div class="hidden md:flex justify-center items-center fade-in">
+                    <div class="relative">
+                        <!-- Outer Ring -->
+                        <div class="absolute inset-0 rounded-full border-2 border-secondary/20 animate-ping-slow" style="width: 400px; height: 400px; animation-duration: 3s;"></div>
+                        
+                        <!-- Middle Ring -->
+                        <div class="absolute inset-0 rounded-full border-2 border-secondary/30" style="width: 400px; height: 400px; margin: auto;"></div>
+                        
+                        <!-- Inner Circle -->
+                        <div class="relative z-10 flex items-center justify-center" style="width: 400px; height: 400px;">
+                            <div class="w-48 h-48 bg-gradient-to-br from-secondary to-primary rounded-full flex items-center justify-center shadow-2xl shield-pulse">
+                                <i class="fas fa-shield-alt text-6xl text-dark"></i>
+                                <i class="fas fa-lock absolute text-3xl text-dark" style="margin-top: 10px;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-secondary hover:text-primary transition-colors">
+                <i class="fas fa-chevron-down text-3xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 bg-gray-50 dark:bg-dark-secondary">
+        <div class="max-w-6xl mx-auto">
+            <!-- Title without icon -->
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">About Me</h2>
+            <div class="w-16 h-1 bg-secondary mx-auto mb-12"></div>
+            
+            <!-- Large Card Container -->
+            <div class="bg-white dark:bg-[#1a2744] rounded-3xl p-8 md:p-12 shadow-2xl border border-gray-200 dark:border-gray-700/50">
+                <div class="grid md:grid-cols-12 gap-8 items-start">
+                    <!-- Left Side - Photo -->
+                    <div class="md:col-span-4 flex justify-center slide-in-left">
+                        <div class="w-64 h-80 md:w-72 md:h-96 rounded-2xl overflow-hidden bg-gray-100 dark:bg-[#0f172a]">
+                            <img src="assets/profile.jpg" alt="Priyanshu Kanaujiya" class="w-full h-full object-cover object-top">
+                        </div>
+                    </div>
+                    
+                    <!-- Right Side - Description -->
+                    <div class="md:col-span-8 slide-in-right">
+                        <div class="space-y-5 text-gray-700 dark:text-gray-300 leading-relaxed text-base">
+                            <p>
+                                Entry-level cybersecurity professional currently pursuing a <span class="text-secondary font-semibold">B.Sc. in Information Technology</span>, with a strong passion for cybersecurity and information security. Building foundational knowledge through academic coursework, hands-on labs, projects, and simulated industry environments throughout my degree program.
+                            </p>
+                            <p>
+                                Gaining practical exposure to information security fundamentals, basic incident analysis, digital forensics concepts, network security principles, and secure system design through learning activities. Developed small security tools and automation scripts using <span class="text-gray-900 dark:text-white font-semibold">Python</span> and <span class="text-gray-900 dark:text-white font-semibold">PowerShell</span> with the assistance of GitHub Copilot and AI-assisted development tools, alongside <span class="text-gray-900 dark:text-white font-semibold">Nmap</span> and common security workflows for academic and lab-based security tasks.
+                            </p>
+                            <p>
+                                Familiar with introductory concepts related to endpoint threats, password security, encryption, access control, and working in <span class="text-gray-900 dark:text-white font-semibold">Windows</span> and <span class="text-gray-900 dark:text-white font-semibold">Linux</span> environments, with basic awareness of cloud security concepts.
+                            </p>
+                            <p>
+                                <span class="text-secondary font-semibold">CompTIA Security+</span> Certificate with a foundational understanding of security concepts aligned to <span class="text-secondary font-semibold">MITRE ATT&CK</span>. Actively seeking an entry-level cybersecurity or information security role where I can apply learned concepts, continue developing technical skills, and gain hands-on experience in real-world security operations under guidance and mentorship.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <!-- Title without icon -->
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Technical Skills</h2>
+            <div class="w-16 h-1 bg-secondary mx-auto mb-12"></div>
+            
+            <!-- 4 Separate Boxes in 2x2 Grid -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- SOC & Blue Team -->
+                <div class="bg-white dark:bg-[#1a2744] rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700/50">
+                    <div class="flex items-center mb-5">
+                        <div class="w-12 h-12 bg-secondary rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-shield-alt text-xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">SOC & Blue Team</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">SIEM Operations</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">Incident Response</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">Malware Analysis</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">Digital Forensics</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">IAM</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">Threat Intelligence</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">Log Analysis</span>
+                    </div>
+                </div>
+                
+                <!-- Tools & Operating Systems -->
+                <div class="bg-white dark:bg-[#1a2744] rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700/50">
+                    <div class="flex items-center mb-5">
+                        <div class="w-12 h-12 bg-secondary rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-tools text-xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Tools & Operating Systems</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">Linux</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">Windows</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">Kali Linux</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">PowerShell</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">Nmap</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">Wireshark</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">Metasploit</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">Burp Suite</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">ZAP</span>
+                    </div>
+                </div>
+                
+                <!-- Programming & Scripting -->
+                <div class="bg-white dark:bg-[#1a2744] rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700/50">
+                    <div class="flex items-center mb-5">
+                        <div class="w-12 h-12 bg-secondary rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-code text-xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Programming & Scripting</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">Python</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">PowerShell</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">JavaScript</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">Bash</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">SQL</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">HTML</span>
+                    </div>
+                </div>
+                
+                <!-- Cloud & Security Concepts -->
+                <div class="bg-white dark:bg-[#1a2744] rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700/50">
+                    <div class="flex items-center mb-5">
+                        <div class="w-12 h-12 bg-secondary rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-cloud text-xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Cloud & Security Concepts</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">AWS</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">Azure</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">Cloud Security</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">MITRE ATT&CK</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">Zero Trust</span>
+                        <span class="px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm border border-gray-300 dark:border-gray-700">Network Security</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates" class="py-20 px-4 bg-gray-50 dark:bg-dark-secondary">
+        <div class="max-w-6xl mx-auto">
+            <!-- Title without icon -->
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Certifications</h2>
+            <div class="w-16 h-1 bg-secondary mx-auto mb-12"></div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Certificate 1 - Google -->
+                <div class="bg-white dark:bg-[#1a2744] rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700/50 text-center">
+                    <div class="mb-6">
+                        <img src="https://images.credly.com/size/340x340/images/0bf0f2da-a699-4c82-82e2-56dcf1f2e1c7/image.png" alt="Google Cybersecurity Certificate" class="w-24 h-24 mx-auto mb-4 object-contain rounded-lg">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Google Cybersecurity Specialization</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Coursera</p>
+                        <p class="text-sm text-gray-500 mt-1"><i class="far fa-calendar-alt mr-1"></i>December 2025</p>
+                    </div>
+                    <a href="https://www.coursera.org/account/accomplishments/specialization/58PVKDL8MEK7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 bg-secondary hover:bg-secondary/80 text-white rounded-full transition-all duration-300">
+                        <i class="fas fa-external-link-alt mr-2"></i>Verify
+                    </a>
+                </div>
+                
+                <!-- Certificate 2 - Cisco -->
+                <div class="bg-white dark:bg-[#1a2744] rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700/50 text-center">
+                    <div class="mb-6">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Cisco_logo_blue_2016.svg/1200px-Cisco_logo_blue_2016.svg.png" alt="Cisco" class="w-24 h-16 mx-auto mb-4 object-contain">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Security Operations Center (SOC)</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Cisco</p>
+                        <p class="text-sm text-gray-500 mt-1"><i class="far fa-calendar-alt mr-1"></i>October 2025</p>
+                    </div>
+                    <a href="https://www.coursera.org/account/accomplishments/verify/QS5CTEVFYIDV" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 bg-secondary hover:bg-secondary/80 text-white rounded-full transition-all duration-300">
+                        <i class="fas fa-external-link-alt mr-2"></i>Verify
+                    </a>
+                </div>
+                
+                <!-- Certificate 3 - CompTIA Security+ -->
+                <div class="bg-white dark:bg-[#1a2744] rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700/50 text-center">
+                    <div class="mb-6">
+                        <img src="https://www.udemy.com/staticx/udemy/images/v7/logo-udemy.svg" alt="Udemy" class="w-24 h-24 mx-auto mb-4 object-contain">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">CompTIA Security+ (SY0-701)</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400">Udemy</p>
+                        <p class="text-sm text-gray-500 mt-1"><i class="far fa-calendar-alt mr-1"></i>August 2025</p>
+                    </div>
+                    <a href="https://www.udemy.com/certificate/UC-ea1d019b-0dc5-4886-b7e8-bd449473b709/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 bg-secondary hover:bg-secondary/80 text-white rounded-full transition-all duration-300">
+                        <i class="fas fa-external-link-alt mr-2"></i>Verify
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <!-- Title without icon -->
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Featured Projects</h2>
+            <div class="w-16 h-1 bg-secondary mx-auto mb-4"></div>
+            <p class="text-center text-gray-600 dark:text-gray-400 mb-12">Hands-on security projects demonstrating practical skills</p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1: AppShield -->
+                <div class="bg-white dark:bg-[#1a2744] rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700/50 flex flex-col">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-secondary rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-shield-alt text-xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">AppShield</h3>
+                    </div>
+                    <p class="text-sm text-gray-700 dark:text-gray-300 mb-5 flex-grow">A Rule-Based Web Application Firewall (WAF) designed to detect, block, and log common web attacks like SQL Injection, XSS, Path Traversal, and Command Injection. Built with Node.js (Express), React, and PostgreSQL using Prisma ORM.</p>
+                    
+                    <div class="mb-4">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Tech Stack</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-xs">Node.js</span>
+                            <span class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-xs">React</span>
+                            <span class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-xs">PostgreSQL</span>
+                            <span class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-xs">Prisma ORM</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-secondary/10 border border-secondary/30 rounded-xl p-3 mb-4">
+                        <p class="text-sm text-secondary"><i class="fas fa-check-circle mr-2"></i>Attack detection, Real-time monitoring, Rate limiting</p>
+                    </div>
+                    
+                    <a href="https://github.com/CyberPriyanshu/AppShield-A-Rule-Based-Web-Application-Firewall" target="_blank" class="w-full py-3 bg-gray-100 dark:bg-[#0f172a] hover:bg-secondary/20 text-gray-900 dark:text-white rounded-xl text-center transition-all duration-300 flex items-center justify-center">
+                        <i class="fab fa-github mr-2"></i>View on GitHub
+                    </a>
+                </div>
+                
+                <!-- Project 2: Keystroke Logger -->
+                <div class="bg-white dark:bg-[#1a2744] rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700/50 flex flex-col">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-secondary rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-keyboard text-xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Keystroke Logger</h3>
+                    </div>
+                    <p class="text-sm text-gray-700 dark:text-gray-300 mb-5 flex-grow">Educational keystroke analysis and threat detection platform with dual interface architecture, real-time pattern recognition, encrypted storage, and comprehensive security analytics. Features hardware-level capture and multi-threaded processing.</p>
+                    
+                    <div class="mb-4">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Tech Stack</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-xs">Python</span>
+                            <span class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-xs">pynput</span>
+                            <span class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-xs">Cryptography</span>
+                            <span class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-xs">SQLite</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-secondary/10 border border-secondary/30 rounded-xl p-3 mb-4">
+                        <p class="text-sm text-secondary"><i class="fas fa-check-circle mr-2"></i>Pattern recognition, Encrypted storage, Multi-threading</p>
+                    </div>
+                    
+                    <a href="https://lnkd.in/dvbWMC5N" target="_blank" class="w-full py-3 bg-gray-100 dark:bg-[#0f172a] hover:bg-secondary/20 text-gray-900 dark:text-white rounded-xl text-center transition-all duration-300 flex items-center justify-center">
+                        <i class="fab fa-github mr-2"></i>View on GitHub
+                    </a>
+                </div>
+                
+                <!-- Project 3: Remote Access Trojan -->
+                <div class="bg-white dark:bg-[#1a2744] rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700/50 flex flex-col">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-secondary rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-user-secret text-xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Remote Access Trojan (RAT)</h3>
+                    </div>
+                    <p class="text-sm text-gray-700 dark:text-gray-300 mb-5 flex-grow">Educational remote access security research tool with modern GUI, AES-256 encryption (military-grade), webcam capture, keylogger simulation, remote shell execution, and comprehensive system control with localhost-only safety restrictions.</p>
+                    
+                    <div class="mb-4">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Tech Stack</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-xs">Python</span>
+                            <span class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-xs">AES-256</span>
+                            <span class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-xs">Socket</span>
+                            <span class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-xs">OpenCV</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-secondary/10 border border-secondary/30 rounded-xl p-3 mb-4">
+                        <p class="text-sm text-secondary"><i class="fas fa-check-circle mr-2"></i>Remote shell, Encrypted C2 communication</p>
+                    </div>
+                    
+                    <a href="https://lnkd.in/ddE3RmNs" target="_blank" class="w-full py-3 bg-gray-100 dark:bg-[#0f172a] hover:bg-secondary/20 text-gray-900 dark:text-white rounded-xl text-center transition-all duration-300 flex items-center justify-center">
+                        <i class="fab fa-github mr-2"></i>View on GitHub
+                    </a>
+                </div>
+                
+                <!-- Project 4: Rootkit Detection System -->
+                <div class="bg-white dark:bg-[#1a2744] rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700/50 flex flex-col">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-secondary rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-search text-xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Rootkit Detection System</h3>
+                    </div>
+                    <p class="text-sm text-gray-700 dark:text-gray-300 mb-5 flex-grow">Educational rootkit detection and analysis tool with professional GUI, dual-mode scanning (OS-level vs Kernel-level), baseline comparison, automated testing suite, and comprehensive reporting. Identifies hidden processes and files.</p>
+                    
+                    <div class="mb-4">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Tech Stack</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-xs">Python</span>
+                            <span class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-xs">psutil</span>
+                            <span class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-xs">ctypes</span>
+                            <span class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-xs">Windows API</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-secondary/10 border border-secondary/30 rounded-xl p-3 mb-4">
+                        <p class="text-sm text-secondary"><i class="fas fa-check-circle mr-2"></i>Dual-mode scanning, Baseline comparison</p>
+                    </div>
+                    
+                    <a href="https://lnkd.in/dyzejerN" target="_blank" class="w-full py-3 bg-gray-100 dark:bg-[#0f172a] hover:bg-secondary/20 text-gray-900 dark:text-white rounded-xl text-center transition-all duration-300 flex items-center justify-center">
+                        <i class="fab fa-github mr-2"></i>View on GitHub
+                    </a>
+                </div>
+                
+                <!-- Project 5: PhishGuard -->
+                <div class="bg-white dark:bg-[#1a2744] rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700/50 flex flex-col">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-secondary rounded-xl flex items-center justify-center mr-4">
+                            <i class="fas fa-fish text-xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">PhishGuard</h3>
+                    </div>
+                    <p class="text-sm text-gray-700 dark:text-gray-300 mb-5 flex-grow">Educational cybersecurity threat detection platform with AI-powered phishing analysis, real-time URL & email scanning with 30+ ML features. Supports Random Forest classification with 100% testing accuracy and &lt;2s scan time.</p>
+                    
+                    <div class="mb-4">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Tech Stack</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-xs">Python</span>
+                            <span class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-xs">Flask</span>
+                            <span class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-xs">Scikit-learn</span>
+                            <span class="px-3 py-1 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-xs">ML</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-secondary/10 border border-secondary/30 rounded-xl p-3 mb-4">
+                        <p class="text-sm text-secondary"><i class="fas fa-check-circle mr-2"></i>AI-powered detection, URL & email scanning</p>
+                    </div>
+                    
+                    <a href="https://lnkd.in/dwu9FFMk" target="_blank" class="w-full py-3 bg-gray-100 dark:bg-[#0f172a] hover:bg-secondary/20 text-gray-900 dark:text-white rounded-xl text-center transition-all duration-300 flex items-center justify-center">
+                        <i class="fab fa-github mr-2"></i>View on GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 px-4 bg-gray-50 dark:bg-dark-secondary">
+        <div class="max-w-4xl mx-auto">
+            <!-- Title without icon -->
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Practical Experience</h2>
+            <div class="w-16 h-1 bg-secondary mx-auto mb-4"></div>
+            <p class="text-center text-gray-600 dark:text-gray-400 mb-12">Virtual internships and hands-on training</p>
+            
+            <!-- Timeline -->
+            <div class="relative">
+                <!-- Timeline line -->
+                <div class="absolute left-6 top-0 bottom-0 w-0.5 bg-gray-300 dark:bg-gray-700"></div>
+                
+                <!-- Experience 1 - Mastercard -->
+                <div class="relative flex items-start mb-8">
+                    <!-- Icon -->
+                    <div class="flex-shrink-0 w-12 h-12 bg-secondary rounded-xl flex items-center justify-center z-10">
+                        <i class="fas fa-laptop text-xl text-white"></i>
+                    </div>
+                    <!-- Card -->
+                    <div class="ml-6 flex-1 bg-white dark:bg-[#1a2744] rounded-2xl p-6 border-l-4 border-secondary shadow-lg">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-1">Cybersecurity Job Simulation</h3>
+                        <p class="text-secondary font-semibold mb-2">Mastercard</p>
+                        <span class="inline-flex items-center px-3 py-1 bg-gray-100 dark:bg-[#0f172a] text-gray-600 dark:text-gray-400 rounded text-xs mb-4">
+                            <i class="fas fa-laptop-code mr-2"></i>Forage
+                        </span>
+                        <p class="text-gray-700 dark:text-gray-300 text-sm">
+                            Completed security threat identification and analysis exercises. Developed risk assessment documentation and learned enterprise security frameworks.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Experience 2 - Tata Group -->
+                <div class="relative flex items-start">
+                    <!-- Icon -->
+                    <div class="flex-shrink-0 w-12 h-12 bg-secondary rounded-xl flex items-center justify-center z-10">
+                        <i class="fas fa-file-alt text-xl text-white"></i>
+                    </div>
+                    <!-- Card -->
+                    <div class="ml-6 flex-1 bg-white dark:bg-[#1a2744] rounded-2xl p-6 border-l-4 border-secondary shadow-lg">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-1">Cybersecurity Job Simulation</h3>
+                        <p class="text-secondary font-semibold mb-2">Tata Group</p>
+                        <span class="inline-flex items-center px-3 py-1 bg-gray-100 dark:bg-[#0f172a] text-gray-600 dark:text-gray-400 rounded text-xs mb-4">
+                            <i class="fas fa-laptop-code mr-2"></i>Forage
+                        </span>
+                        <p class="text-gray-700 dark:text-gray-300 text-sm">
+                            Engaged in comprehensive IAM (Identity Access Management) exercises and developed security awareness training materials for enterprise environments. Gained practical experience in user access controls and authentication mechanisms.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <!-- Title without icon -->
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Education</h2>
+            <div class="w-16 h-1 bg-secondary mx-auto mb-12"></div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Bachelor's Degree -->
+                <div class="bg-white dark:bg-[#1a2744] rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700/50">
+                    <div class="w-14 h-14 bg-secondary rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-graduation-cap text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">B.Sc. Information Technology</h3>
+                    <p class="text-secondary font-semibold mb-4">KES Shroff College</p>
+                    <span class="inline-flex items-center px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm">
+                        <i class="fas fa-award mr-2 text-gray-500"></i>CGPA: 6.67/10
+                    </span>
+                </div>
+                
+                <!-- HSC -->
+                <div class="bg-white dark:bg-[#1a2744] rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700/50">
+                    <div class="w-14 h-14 bg-secondary rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-book-reader text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Higher Secondary Certificate (HSC)</h3>
+                    <p class="text-secondary font-semibold mb-4">Maharashtra State Board</p>
+                    <span class="inline-flex items-center px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm">
+                        <i class="fas fa-award mr-2 text-gray-500"></i>62.83%
+                    </span>
+                </div>
+                
+                <!-- SSC -->
+                <div class="bg-white dark:bg-[#1a2744] rounded-2xl p-6 shadow-xl border border-gray-200 dark:border-gray-700/50">
+                    <div class="w-14 h-14 bg-secondary rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-book text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Secondary School Certificate (SSC)</h3>
+                    <p class="text-secondary font-semibold mb-4">Maharashtra State Board</p>
+                    <span class="inline-flex items-center px-4 py-2 bg-gray-100 dark:bg-[#0f172a] text-gray-700 dark:text-gray-300 rounded-full text-sm">
+                        <i class="fas fa-award mr-2 text-gray-500"></i>70.60%
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4">
+        <div class="max-w-4xl mx-auto">
+            <!-- Title without icon -->
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Get In Touch</h2>
+            <div class="w-16 h-1 bg-secondary mx-auto mb-6"></div>
+            
+            <p class="text-center text-gray-600 dark:text-gray-400 mb-12">
+                I'm actively seeking opportunities in cybersecurity. Let's connect!
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Email -->
+                <a href="mailto:Priyanshu.kanaujiya@outlook.com" class="bg-white dark:bg-[#1a2744] rounded-2xl p-8 text-center border border-gray-200 dark:border-gray-700/50 hover:border-secondary/50 transition-all duration-300 shadow-lg">
+                    <div class="w-14 h-14 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-envelope text-xl text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Email</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Priyanshu.kanaujiya@outlook.com</p>
+                </a>
+                
+                <!-- LinkedIn -->
+                <a href="https://linkedin.com/in/priyanshu-kanaujiya-657a982b7" target="_blank" rel="noopener noreferrer" class="bg-white dark:bg-[#1a2744] rounded-2xl p-8 text-center border border-gray-200 dark:border-gray-700/50 hover:border-secondary/50 transition-all duration-300 shadow-lg">
+                    <div class="w-14 h-14 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fab fa-linkedin-in text-xl text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">LinkedIn</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">linkedin.com/in/priyanshu-kanaujiya</p>
+                </a>
+                
+                <!-- GitHub -->
+                <a href="https://github.com/CyberPriyanshu" target="_blank" rel="noopener noreferrer" class="bg-white dark:bg-[#1a2744] rounded-2xl p-8 text-center border border-gray-200 dark:border-gray-700/50 hover:border-secondary/50 transition-all duration-300 shadow-lg">
+                    <div class="w-14 h-14 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fab fa-github text-xl text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">GitHub</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">github.com/CyberPriyanshu</p>
+                </a>
+                
+                <!-- Location -->
+                <div class="bg-white dark:bg-[#1a2744] rounded-2xl p-8 text-center border border-gray-200 dark:border-gray-700/50 shadow-lg">
+                    <div class="w-14 h-14 bg-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-map-marker-alt text-xl text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Location</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Mumbai, Maharashtra, India</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 dark:bg-[#0a1628] py-6 px-4 border-t border-gray-200 dark:border-gray-800">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 md:mb-0">
+                &copy; 2026 Priyanshu Kanaujiya. All Rights Reserved.
+            </p>
+            <div class="flex items-center space-x-4">
+                <a href="https://linkedin.com/in/priyanshu-kanaujiya-657a982b7" target="_blank" rel="noopener noreferrer" class="w-10 h-10 border border-gray-300 dark:border-gray-600 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-400 hover:border-secondary hover:text-secondary transition-all duration-300">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://github.com/CyberPriyanshu" target="_blank" rel="noopener noreferrer" class="w-10 h-10 border border-gray-300 dark:border-gray-600 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-400 hover:border-secondary hover:text-secondary transition-all duration-300">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="mailto:Priyanshu.kanaujiya@outlook.com" class="w-10 h-10 border border-gray-300 dark:border-gray-600 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-400 hover:border-secondary hover:text-secondary transition-all duration-300">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

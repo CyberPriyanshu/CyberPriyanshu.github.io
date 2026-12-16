@@ -1,4 +1,4 @@
-# 🛡️ Priyanshu Kanaujiya - Cybersecurity Portfolio
+# 🛡️ Priyanshu S. Kanaujiya - Cybersecurity Portfolio
 
 A modern, professional, and fully responsive digital portfolio website showcasing cybersecurity projects, skills, certifications, and professional experience.
 

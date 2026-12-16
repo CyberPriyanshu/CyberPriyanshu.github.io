@@ -11,6 +11,44 @@ document.addEventListener('DOMContentLoaded', function() {
     const themeToggle = document.getElementById('theme-toggle');
     const themeToggleMobile = document.getElementById('theme-toggle-mobile');
     const html = document.documentElement;
+
+    const profilePhoto = document.getElementById('profile-photo');
+    const profileFallback = document.getElementById('profile-fallback');
+
+    if (profilePhoto && profileFallback) {
+        const showProfileFallback = () => {
+            profilePhoto.hidden = true;
+            profileFallback.hidden = false;
+        };
+
+        profilePhoto.addEventListener('error', showProfileFallback);
+        if (profilePhoto.complete && profilePhoto.naturalWidth === 0) {
+            showProfileFallback();
+        }
+    }
+
+    const statNumbers = document.querySelectorAll('.hero-stat-number[data-count]');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    statNumbers.forEach(stat => {
+        const target = Number(stat.dataset.count);
+        if (!Number.isFinite(target) || prefersReducedMotion) return;
+
+        const duration = 1000;
+        const startTime = performance.now();
+        stat.textContent = '0';
+
+        function updateCount(currentTime) {
+            const progress = Math.min((currentTime - startTime) / duration, 1);
+            stat.textContent = String(Math.floor(target * progress));
+
+            if (progress < 1) {
+                requestAnimationFrame(updateCount);
+            }
+        }
+
+        requestAnimationFrame(updateCount);
+    });
     
     // Check for saved theme preference or default to dark
     function getThemePreference() {
@@ -29,6 +67,7 @@ document.addEventListener('DOMContentLoaded', function() {
         } else {
             html.classList.remove('dark');
         }
+
         localStorage.setItem('theme', theme);
     }
     
@@ -226,9 +265,28 @@ document.addEventListener('DOMContentLoaded', function() {
     }, observerOptionsReveal);
     
     // Observe cards and sections for reveal animation
-    const revealElements = document.querySelectorAll('.card, .skill-card, .project-card, .certificate-card, .experience-card, .contact-card');
+    const revealElements = document.querySelectorAll('.card');
     revealElements.forEach(element => {
         revealObserver.observe(element);
+    });
+
+    const contactCopyButtons = document.querySelectorAll('.contact-copy-button');
+    contactCopyButtons.forEach(button => {
+        button.addEventListener('click', async () => {
+            const copied = await copyToClipboard(button.dataset.copyValue);
+            if (!copied) return;
+
+            button.dataset.originalHtml ||= button.innerHTML;
+            button.dataset.originalLabel ||= button.getAttribute('aria-label');
+            window.clearTimeout(Number(button.dataset.resetTimeout));
+            button.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i><span>Copied!</span>';
+            button.setAttribute('aria-label', `Copied ${button.dataset.copyDescription}`);
+            button.dataset.resetTimeout = String(window.setTimeout(() => {
+                button.innerHTML = button.dataset.originalHtml;
+                button.setAttribute('aria-label', button.dataset.originalLabel);
+                delete button.dataset.resetTimeout;
+            }, 1500));
+        });
     });
     
     // ============================================
@@ -291,55 +349,50 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize scroll to top button
     createScrollToTopButton();
     
-    // ============================================
-    // SKILLS PROGRESS ANIMATION (Optional)
-    // ============================================
-    function animateSkillCards() {
-        const skillCards = document.querySelectorAll('.skill-card');
-        
-        skillCards.forEach((card, index) => {
-            setTimeout(() => {
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(30px)';
-                
-                setTimeout(() => {
-                    card.style.transition = 'all 0.6s ease';
-                    card.style.opacity = '1';
-                    card.style.transform = 'translateY(0)';
-                }, 100);
-            }, index * 100);
-        });
-    }
-    
-    // Trigger animation when skills section is in view
-    const skillsSection = document.getElementById('skills');
-    if (skillsSection) {
-        const skillsObserver = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    animateSkillCards();
-                    skillsObserver.unobserve(entry.target);
+    const skillTabs = Array.from(document.querySelectorAll('.skills-tab'));
+    const skillPanels = Array.from(document.querySelectorAll('.skills-panel'));
+
+    if (skillTabs.length && skillPanels.length) {
+        function activateSkillTab(selectedTab, moveFocus = false) {
+            skillTabs.forEach(tab => {
+                const isSelected = tab === selectedTab;
+                tab.setAttribute('aria-selected', String(isSelected));
+                tab.tabIndex = isSelected ? 0 : -1;
+
+                const panel = document.getElementById(tab.getAttribute('aria-controls'));
+                if (panel) {
+                    panel.hidden = !isSelected;
                 }
             });
-        }, { threshold: 0.2 });
-        
-        skillsObserver.observe(skillsSection);
+
+            if (moveFocus) {
+                selectedTab.focus();
+            }
+        }
+
+        skillTabs.forEach(tab => {
+            tab.addEventListener('click', () => activateSkillTab(tab));
+            tab.addEventListener('keydown', event => {
+                const currentIndex = skillTabs.indexOf(tab);
+                let nextIndex = currentIndex;
+
+                if (event.key === 'ArrowRight') {
+                    nextIndex = (currentIndex + 1) % skillTabs.length;
+                } else if (event.key === 'ArrowLeft') {
+                    nextIndex = (currentIndex - 1 + skillTabs.length) % skillTabs.length;
+                } else if (event.key === 'Home') {
+                    nextIndex = 0;
+                } else if (event.key === 'End') {
+                    nextIndex = skillTabs.length - 1;
+                } else {
+                    return;
+                }
+
+                event.preventDefault();
+                activateSkillTab(skillTabs[nextIndex], true);
+            });
+        });
     }
-    
-    // ============================================
-    // PROJECT CARDS HOVER EFFECT ENHANCEMENT
-    // ============================================
-    const projectCards = document.querySelectorAll('.project-card');
-    
-    projectCards.forEach(card => {
-        card.addEventListener('mouseenter', function() {
-            this.style.transform = 'translateY(-8px) scale(1.02)';
-        });
-        
-        card.addEventListener('mouseleave', function() {
-            this.style.transform = 'translateY(0) scale(1)';
-        });
-    });
     
     // ============================================
     // PARTICLES BACKGROUND (Optional - Lightweight)
@@ -479,28 +532,34 @@ function throttle(func, limit) {
     };
 }
 
-// Copy to clipboard function
-function copyToClipboard(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-            console.log('Copied to clipboard:', text);
-        });
-    } else {
-        // Fallback for older browsers
-        const textArea = document.createElement('textarea');
-        textArea.value = text;
-        textArea.style.position = 'fixed';
-        textArea.style.left = '-999999px';
-        document.body.appendChild(textArea);
-        textArea.select();
+// Copy text using the Clipboard API with a legacy fallback.
+async function copyToClipboard(text) {
+    if (navigator.clipboard?.writeText) {
         try {
-            document.execCommand('copy');
-            console.log('Copied to clipboard:', text);
-        } catch (err) {
-            console.error('Failed to copy:', err);
+            await navigator.clipboard.writeText(text);
+            return true;
+        } catch {
+            // Fall through to the legacy copy method.
         }
-        document.body.removeChild(textArea);
     }
+
+    const textArea = document.createElement('textarea');
+    textArea.value = text;
+    textArea.setAttribute('readonly', '');
+    textArea.style.position = 'fixed';
+    textArea.style.opacity = '0';
+    document.body.appendChild(textArea);
+    textArea.select();
+
+    let copied = false;
+    try {
+        copied = document.execCommand('copy');
+    } catch {
+        copied = false;
+    } finally {
+        textArea.remove();
+    }
+    return copied;
 }
 
 // Format date function
